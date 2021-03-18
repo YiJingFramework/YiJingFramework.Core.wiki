@@ -1,0 +1,1 @@
+If you have any other idea or have had made a related package, please contact us in [Issues](https://github.com/yueyinqiu/YiJingFramework.Core/issues).
