@@ -93,3 +93,12 @@ Console.WriteLine(Painting.FromBytes(bytes).Equals(myPainting));
 Console.WriteLine();
 // Output: True
 ```
+
+# compare two paintings
+```csharp
+Console.WriteLine($"{myPainting2.Equals(myPainting)} " +
+    $"{myPainting2 == myPainting} " +
+    $"{myPainting2.CompareTo(myPainting)} " +
+    $"{myPainting2 != myPainting}");
+// Output: True True 0 False
+```
