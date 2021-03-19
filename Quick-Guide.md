@@ -1,1 +1,8 @@
-# # Usages
+
+
+# namespaces
+```csharp
+using YiJingFramework.Core;
+```
+
+# 
