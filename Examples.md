@@ -66,13 +66,13 @@ Console.WriteLine();
 ```csharp
 byte[] bytes = dui.ToBytes();
 /* 
-    * yang -> 1, yin -> 0
-    * yang,yang,yin -> 0,1,1 (the order is not the same as the string representation)
-    * 
-    * Add a '1' to represent that it has ended: 0,1,1 -> 1,0,1,1
-    * 
-    * Expand to a whole byte: 1,0,1,1 -> 0,0,0,0,  1,0,1,1
-    */
+* yang -> 1, yin -> 0
+* yang,yang,yin -> 0,1,1 (the order is not the same as the string representation)
+* 
+* Add a '1' to represent that it has ended: 0,1,1 -> 1,0,1,1
+* 
+* Expand to a whole byte: 1,0,1,1 -> 0,0,0,0,  1,0,1,1
+*/
 Debug.Assert(bytes.Length == 1);
 Console.WriteLine(Convert.ToString(bytes[0], 2));
 Console.WriteLine();
@@ -80,8 +80,8 @@ Console.WriteLine();
 
 bytes = myPainting.ToBytes(); 
 /*
-    * 0,0,0,0,  0,0,1,1,  1,1,1,1,  0,1,1,1
-    */
+* 0,0,0,0,  0,0,1,1,  1,1,1,1,  0,1,1,1
+*/
 Debug.Assert(bytes.Length == 2);
 Console.Write(Convert.ToString(bytes[0], 2));
 Console.Write(" ");
