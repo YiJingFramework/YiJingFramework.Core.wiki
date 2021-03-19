@@ -53,9 +53,11 @@ Console.WriteLine(shaoYang.ToString());
 Console.WriteLine();
 // Output: 01
 
-if (Painting.TryParse("111011111", out var myPainting))
-    // 111011111 -> yang-yang-yang-yin-yang-yang-yang-yang-yang
-    Console.WriteLine(myPainting[3]);
+var r = Painting.TryParse("111011111", out var myPainting);
+Debug.Assert(r is true);
+Debug.Assert(myPainting is not null);
+// 111011111 -> yang-yang-yang-yin-yang-yang-yang-yang-yang
+Console.WriteLine(myPainting[3]);
 Console.WriteLine();
 // Output: Yin
 ```
