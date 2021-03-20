@@ -9,9 +9,9 @@ References:
 Others:
 - [YiJingFramework.Painting.Deriving](https://github.com/YiJingFramework/YiJingFramework.Painting.Deriving/wiki)
 
-If you have any idea, feel free to contact us in [Issues](https://github.com/yueyinqiu/YiJingFramework.Core/issues).
+If you have any idea, feel free to contact us in [Issues](https://github.com/YiJingFramework/YiJingFramework.Core/issues).
 
 # Third-Party Packages
 Currently there are no thrid-party package.
 
-If you have had made one and want it to be linked here, please contact us in [Issues](https://github.com/yueyinqiu/YiJingFramework.Core/issues).
+If you have had made one and want it to be linked here, please contact us in [Issues](https://github.com/YiJingFramework/YiJingFramework.Core/issues).
