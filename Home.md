@@ -6,4 +6,4 @@ This package provides a class to represent a painting in YiJing, which can bridg
 
 The related packages could be found [here](./Related-Packages).
 
-[Here](./Examples) is also a quick guide to this package.
+[Here](./Use-Cases) are some use cases of this package.
