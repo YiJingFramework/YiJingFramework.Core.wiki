@@ -1,13 +1,6 @@
 # Provided by YiJingFramework
 
-Casting:
-- [YiJingFramework.Casting.ThreeCoins](https://github.com/YiJingFramework/YiJingFramework.Casting.ThreeCoins/wiki)
-
-References:
-- [YiJingFramework.References.Zhouyi](https://github.com/YiJingFramework/YiJingFramework.References.Zhouyi/wiki)
-
-Others:
-- [YiJingFramework.Painting.Deriving](https://github.com/YiJingFramework/YiJingFramework.Painting.Deriving/wiki)
+All the packages can be found [here](https://www.nuget.org/profiles/YiJingFramework).
 
 If you have any idea, feel free to contact us in [Issues](https://github.com/YiJingFramework/YiJingFramework.Core/issues).
 
