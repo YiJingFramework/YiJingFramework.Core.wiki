@@ -1,6 +1,46 @@
-You can find all the codes in the project `Example`.
+You can find all the codes in the solution directory `UseCases`.
 
-# used namespaces
+# yin-yang
+
+## used namespaces
+```csharp
+using System;
+
+using YiJingFramework.Core;
+```
+
+## to get or convert yin-yangs
+```csharp
+YinYang yin = YinYang.Yin;
+YinYang yang = new YinYang(isYang: true);
+Console.WriteLine($"{yin.ToString()}-{yang}!");
+Console.WriteLine();
+// Output: Yin-Yang!
+
+_ = YinYang.TryParse(" yang \t\n", out yang);
+// case-insensitive and allows white spaces preceding and trailing.
+
+yin = (YinYang)false;
+
+Console.WriteLine($"-1 0 1 2: {(YinYang)(-1)} {(YinYang)0} {(YinYang)1} {(YinYang)2}");
+Console.WriteLine();
+// Output: -1 0 1 2: Yang Yin Yang Yang
+
+Console.WriteLine($"2 -> {(int)((YinYang)2)}");
+Console.WriteLine();
+// Output: 2 -> 1
+```
+
+## to do calculation on yin-yangs
+```csharp
+// Calculations on yin-yangs works as booleans (yang: true, yin: false).
+Console.WriteLine($"yin&yang: {yin & yang} yin|yang: {yin | yang} yin^yang: {yin ^ yang} !yin: {!yin}");
+// Output: yin&yang: Yin yin|yang: Yang yin^yang: Yang !yin: Yang
+```
+
+# painting
+
+## used namespaces
 ```csharp
 using System;
 using System.Collections.Generic;
@@ -10,23 +50,23 @@ using System.Linq;
 using YiJingFramework.Core;
 ```
 
-# to create paintings
+## to create paintings
 ```csharp
-var dui = new Painting(LineAttribute.Yang, LineAttribute.Yang, LineAttribute.Yin); // 兑
+var dui = new Painting(YinYang.Yang, YinYang.Yang, YinYang.Yin); // 兑
 
-var lineArray = new LineAttribute[] { LineAttribute.Yin, LineAttribute.Yang };
+var lineArray = new YinYang[] { YinYang.Yin, YinYang.Yang };
 var shaoYang = new Painting(lineArray); // 少阳
 
-IEnumerable<LineAttribute> GetRandomLines()
+IEnumerable<YinYang> GetRandomLines()
 {
     Random random = new Random();
     for (; ; )
-        yield return (LineAttribute)random.Next(0, 2);
+        yield return (YinYang)random.Next(0, 2);
 }
 var random = new Painting(GetRandomLines().Take(5)); // A painting with five lines.
 ```
 
-# to use as lists of lines
+## to use as lists of lines
 ```csharp
 Console.WriteLine(dui.Count);
 Console.WriteLine();
@@ -35,15 +75,17 @@ Console.WriteLine();
 for (int i = 0; i < shaoYang.Count; i++)
     Console.Write(shaoYang[i]);
 Console.WriteLine();
+Console.WriteLine();
 // Output: YinYang
 
 foreach (var line in random)
     Console.Write(line);
 Console.WriteLine();
+Console.WriteLine();
 // The output will be the 5 random lines.
 ```
 
-# convert to string and try parse
+## convert to string and try parse
 ```csharp
 Console.WriteLine(dui.ToString()); // yang: 1, yin: 0, yang-yang-yin: 110
 Console.WriteLine();
@@ -62,26 +104,26 @@ Console.WriteLine();
 // Output: Yin
 ```
 
-# convert to bytes and back
+## convert to bytes and back
 ```csharp
 byte[] bytes = dui.ToBytes();
 /* 
-* yang -> 1, yin -> 0
-* yang,yang,yin -> 0,1,1 (the order is not the same as the string representation)
-* 
-* Add a '1' to represent that it has ended: 0,1,1 -> 1,0,1,1
-* 
-* Expand to a whole byte: 1,0,1,1 -> 0,0,0,0,  1,0,1,1
-*/
+ * yang -> 1, yin -> 0
+ * yang,yang,yin -> 0,1,1 (the order is not the same as the string representation)
+ * 
+ * Add a '1' to represent that it has ended: 0,1,1 -> 1,0,1,1
+ * 
+ * Expand to a whole byte: 1,0,1,1 -> 0,0,0,0,  1,0,1,1
+ */
 Debug.Assert(bytes.Length == 1);
 Console.WriteLine(Convert.ToString(bytes[0], 2));
 Console.WriteLine();
 // Output: 1011
 
-bytes = myPainting.ToBytes(); 
+bytes = myPainting.ToBytes();
 /*
-* 0,0,0,0,  0,0,1,1,  1,1,1,1,  0,1,1,1
-*/
+ * 0,0,0,0,  0,0,1,1,  1,1,1,1,  0,1,1,1
+ */
 Debug.Assert(bytes.Length == 2);
 Console.Write(Convert.ToString(bytes[0], 2));
 Console.Write(" ");
@@ -89,12 +131,13 @@ Console.WriteLine(Convert.ToString(bytes[1], 2));
 Console.WriteLine();
 // Output: 11110111 11
 
-Console.WriteLine(Painting.FromBytes(bytes).Equals(myPainting));
+var myPainting2 = Painting.FromBytes(bytes);
+Console.WriteLine(myPainting2.Equals(myPainting));
 Console.WriteLine();
 // Output: True
 ```
 
-# compare two paintings
+## compare two paintings
 ```csharp
 Console.WriteLine($"{myPainting2.Equals(myPainting)} " +
     $"{myPainting2 == myPainting} " +
