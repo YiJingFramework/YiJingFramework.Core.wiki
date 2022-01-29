@@ -1,17 +1,15 @@
-在项目 `UseCases` 中可以找到所有的代码。
-
 You can find all the codes in the solution directory `UseCases`.
 
-# 阴阳 yin-yang
+# yin-yang
 
-## using 的命名空间 used namespaces
+## used namespaces
 ```csharp
 using System;
 
 using YiJingFramework.Core;
 ```
 
-## 获取或转换阴阳到其他类型 to get or convert yin-yangs
+## to get or convert yin-yangs
 ```csharp
 YinYang yin = YinYang.Yin;
 YinYang yang = new YinYang(isYang: true);
@@ -33,16 +31,16 @@ Console.WriteLine();
 // Output: 2 -> 1
 ```
 
-## 阴阳运算 to do calculation on yin-yangs
+## to do calculation on yin-yangs
 ```csharp
 // Calculations on yin-yangs works as booleans (yang: true, yin: false).
 Console.WriteLine($"yin&yang: {yin & yang} yin|yang: {yin | yang} yin^yang: {yin ^ yang} !yin: {!yin}");
 // Output: yin&yang: Yin yin|yang: Yang yin^yang: Yang !yin: Yang
 ```
 
-# 卦画 painting
+# painting
 
-## using 的命名空间 used namespaces
+## used namespaces
 ```csharp
 using System;
 using System.Collections.Generic;
@@ -52,7 +50,7 @@ using System.Linq;
 using YiJingFramework.Core;
 ```
 
-## 创建卦画 to create paintings
+## to create paintings
 ```csharp
 var dui = new Painting(YinYang.Yang, YinYang.Yang, YinYang.Yin); // 兑
 
@@ -68,7 +66,7 @@ IEnumerable<YinYang> GetRandomLines()
 var random = new Painting(GetRandomLines().Take(5)); // A painting with five lines.
 ```
 
-## 作为列表使用 to use as lists of lines
+## to use as lists of lines
 ```csharp
 Console.WriteLine(dui.Count);
 Console.WriteLine();
@@ -87,7 +85,7 @@ Console.WriteLine();
 // The output will be the 5 random lines.
 ```
 
-## 和字符串相互转换 convert to string and try parse
+## convert to string and try parse
 ```csharp
 Console.WriteLine(dui.ToString()); // yang: 1, yin: 0, yang-yang-yin: 110
 Console.WriteLine();
@@ -106,7 +104,7 @@ Console.WriteLine();
 // Output: Yin
 ```
 
-## 和字节数组相互转换 convert to bytes and back
+## convert to bytes and back
 ```csharp
 byte[] bytes = dui.ToBytes();
 /* 
@@ -139,7 +137,7 @@ Console.WriteLine();
 // Output: True
 ```
 
-## 卦画之间进行比较 compare two paintings
+## compare two paintings
 ```csharp
 Console.WriteLine($"{myPainting2.Equals(myPainting)} " +
     $"{myPainting2 == myPainting} " +
