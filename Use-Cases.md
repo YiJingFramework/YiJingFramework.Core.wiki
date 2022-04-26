@@ -7,7 +7,6 @@ You can find all the codes in the solution directory `UseCases`.
 ## used namespaces
 ```csharp
 using System;
-
 using YiJingFramework.Core;
 ```
 
@@ -15,11 +14,12 @@ using YiJingFramework.Core;
 ```csharp
 YinYang yin = YinYang.Yin;
 YinYang yang = new YinYang(isYang: true);
-Console.WriteLine($"{yin.ToString()}-{yang}!");
+Console.WriteLine($"{yin.ToString()}-{yang}-{yin.ToString("C")}-{yang:C}!");
 Console.WriteLine();
-// Output: Yin-Yang!
+// Output: Yin-Yang-阴-阳!
 
-_ = YinYang.TryParse(" yang \t\n", out yang);
+yang = YinYang.Parse("                 阳     ");
+_ = YinYang.TryParse(" yANG \t\n", out yang);
 // case-insensitive and allows white spaces preceding and trailing.
 
 yin = (YinYang)false;
@@ -48,7 +48,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-
 using YiJingFramework.Core;
 ```
 
@@ -63,9 +62,11 @@ IEnumerable<YinYang> GetRandomLines()
 {
     Random random = new Random();
     for (; ; )
-        yield return (YinYang)random.Next(0, 2);
+        yield return (YinYang)random.Next(0, 2); // 0, 1 -> yin, yang
 }
-var random = new Painting(GetRandomLines().Take(5)); // A painting with five lines.
+var randomP = new Painting(GetRandomLines().Take(5)); // A painting with five lines.
+
+// to create by strings, see 'to convert to string and parse'
 ```
 
 ## to use as lists of lines
@@ -80,52 +81,61 @@ Console.WriteLine();
 Console.WriteLine();
 // Output: YinYang
 
-foreach (var line in random)
+foreach (var line in randomP)
     Console.Write(line);
 Console.WriteLine();
 Console.WriteLine();
 // The output will be the 5 random lines.
 ```
 
-## convert to string and try parse
+## to convert to string and parse
 ```csharp
 Console.WriteLine(dui.ToString()); // yang: 1, yin: 0, yang-yang-yin: 110
 Console.WriteLine();
 // Output: 110
 
-Console.WriteLine(shaoYang.ToString());
+Console.WriteLine(shaoYang);
 Console.WriteLine();
 // Output: 01
 
 var r = Painting.TryParse("111011111", out var myPainting);
+// 111011111 -> yang-yang-yang-yin-yang-yang-yang-yang-yang
 Debug.Assert(r is true);
 Debug.Assert(myPainting is not null);
-// 111011111 -> yang-yang-yang-yin-yang-yang-yang-yang-yang
 Console.WriteLine(myPainting[3]);
 Console.WriteLine();
 // Output: Yin
+
+myPainting = Painting.Parse(myPainting.ToString()); // still the same
 ```
 
-## convert to bytes and back
+## to convert to bytes and back
 ```csharp
 byte[] bytes = dui.ToBytes();
-/* 
- * yang -> 1, yin -> 0
- * yang,yang,yin -> 0,1,1 (the order is not the same as the string representation)
- * 
- * Add a '1' to represent that it has ended: 0,1,1 -> 1,0,1,1
- * 
- * Expand to a whole byte: 1,0,1,1 -> 0,0,0,0,  1,0,1,1
- */
+
+//
+// yang -> 1, yin -> 0
+// yang,yang,yin -> 1,1,0 (the left digits are at the lower bit)
+// 
+// Add a '1' to represent that it has ended: 1,1,0 -> 1,1,0,1
+// 
+// Expand to a complete byte:
+// 1,1,0,1 -> 1,1,0,1, 0,0,0,0 (lower to higher) -> 0b0000_1011 (higher to lower)
+//
 Debug.Assert(bytes.Length == 1);
 Console.WriteLine(Convert.ToString(bytes[0], 2));
 Console.WriteLine();
 // Output: 1011
 
 bytes = myPainting.ToBytes();
-/*
- * 0,0,0,0,  0,0,1,1,  1,1,1,1,  0,1,1,1
- */
+//
+//    yang-yang-yang-yin - yang-yang-yang-yang - yang
+// -> 1,1,1,0, 1,1,1,1, 1
+// -> 1,1,1,0, 1,1,1,1, 1,1 
+// -> (1110 1111) (1100 0000)
+// -> 0b0000_1100 at bytes[1]
+//    0b1111_0111 at bytes[0]
+//
 Debug.Assert(bytes.Length == 2);
 Console.Write(Convert.ToString(bytes[0], 2));
 Console.Write(" ");
@@ -139,7 +149,7 @@ Console.WriteLine();
 // Output: True
 ```
 
-## compare two paintings
+## to compare two paintings
 ```csharp
 Console.WriteLine($"{myPainting2.Equals(myPainting)} " +
     $"{myPainting2 == myPainting} " +
