@@ -5,6 +5,7 @@
 A new project YiJingFramework.PrimitiveTypes is available now. This project will no longer update. [Click here for more details.](https://github.com/YiJingFramework/YiJingFramework.Core/wiki/Update-To-PrimitiveTypes)
 
 ---
+# =================
 
 Welcome to the `YiJingFramework.Core` wiki!
 
