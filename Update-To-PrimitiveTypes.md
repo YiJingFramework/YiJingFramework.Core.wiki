@@ -6,10 +6,10 @@
 
 - YiJingFramework.Serialization （主要内容现在包含在 YiJingFramework.PrimitiveTypes 中）
 - YiJingFramework.Core （主要内容现在包含在 YiJingFramework.PrimitiveTypes 中）
-- YiJingFramework.FiveElements （主要内容现在包含在 YiJingFramework.PrimitiveTypes 和 YiJingFramework.EntityRelationships.MostAccepted 中）
+- YiJingFramework.FiveElements （主要内容现在包含在 YiJingFramework.PrimitiveTypes 和 YiJingFramework.EntityRelations 中）
 - YiJingFramework.StemsAndBranches （主要内容现在包含在 YiJingFramework.PrimitiveTypes 中）
-- YiJingFramework.Painting.Deriving （主要内容现在包含在 YiJingFramework.EntityRelationships.MostAccepted 中）
-- YiJingFramework.Painting.Presenting （主要内容现在包含在 YiJingFramework.EntityRelationships.MostAccepted 中）
+- YiJingFramework.Painting.Deriving （主要内容现在包含在 YiJingFramework.EntityRelations 中）
+- YiJingFramework.Painting.Presenting （主要内容现在包含在 YiJingFramework.EntityRelations 中）
 
 另外，有以下包抛弃了 YiJingFramework.Core 系列的依赖，而更新为 YiJingFramework.PrimitiveTypes 系列，这可能导致较大的 Api 变化：
 
@@ -40,7 +40,7 @@
 
 原本的 YiJingFramework.FiveElements 主要提供了五行 `FiveElements` 。在新的 YiJingFramework.PrimitiveTypes 中，我们相对应地提供了 `Wuxing` 。
 
-但是，原本由 YiJingFramework.FiveElements 提供的五行关系，并不包含在 YiJingFramework.PrimitiveTypes 中，而是包含在 YiJingFramework.EntityRelationships.MostAccepted 中。
+但是，原本由 YiJingFramework.FiveElements 提供的五行关系，并不包含在 YiJingFramework.PrimitiveTypes 中，而是包含在 YiJingFramework.EntityRelations 中。
 
 ### 更新 YiJingFramework.StemsAndBranches
 
@@ -48,15 +48,15 @@
 
 ### 更新 YiJingFramework.Painting.Deriving
 
-原本的 YiJingFramework.Painting.Deriving 主要提供了卦画的变化和比较。在新的 YiJingFramework.EntityRelationships.MostAccepted 中，我们提供了卦变化的一些方法。
+原本的 YiJingFramework.Painting.Deriving 主要提供了卦画的变化和比较。在新的 YiJingFramework.EntityRelations 中，我们提供了卦变化的一些方法。
 
-但是，在 YiJingFramework.EntityRelationships.MostAccepted 中，我们选择直接实现几个静态方法，不再需要创建各种转换器等等。同时也不再提供比较器，如果需要比较，先进行变换，然后判断相等即可。
+但是，在 YiJingFramework.EntityRelations 中，我们选择直接实现几个静态方法，不再需要创建各种转换器等等。同时也不再提供比较器，如果需要比较，先进行变换，然后判断相等即可。
 
 ### 更新 YiJingFramework.Painting.Presenting
 
-原本的 YiJingFramework.Painting.Presenting 主要提供了卦画的转字符和字符串。在新的 YiJingFramework.EntityRelationships.MostAccepted 中，我们提供了卦转字符的方法。
+原本的 YiJingFramework.Painting.Presenting 主要提供了卦画的转字符和字符串。在新的 YiJingFramework.EntityRelations 中，我们提供了卦转字符的方法。
 
-但是，在 YiJingFramework.EntityRelationships.MostAccepted 中，我们没有提供卦转字符串的方法，如果需要，自己实现即可，这非常简单。
+但是，在 YiJingFramework.EntityRelations 中，我们没有提供卦转字符串的方法，如果需要，自己实现即可，这非常简单。
 
 ### 更新 YiJingFramework.Annotating 和 YiJingFramework.Annotating.Zhouyi
 
@@ -72,10 +72,10 @@ Actually, it is a big update of YiJingFramework.Core, and a series of packages w
 
 - YiJingFramework.Serialization (Its main part is now in YiJingFramework.PrimitiveTypes)
 - YiJingFramework.Core (Its main part is now in YiJingFramework.PrimitiveTypes)
-- YiJingFramework.FiveElements (Its main part is now in YiJingFramework.PrimitiveTypes and YiJingFramework.EntityRelationships.MostAccepted)
+- YiJingFramework.FiveElements (Its main part is now in YiJingFramework.PrimitiveTypes and YiJingFramework.EntityRelations)
 - YiJingFramework.StemsAndBranches (Its main part is now in YiJingFramework.PrimitiveTypes)
-- YiJingFramework.Painting.Deriving (Its main part is now in YiJingFramework.EntityRelationships.MostAccepted)
-- YiJingFramework.Painting.Presenting (Its main part is now in YiJingFramework.EntityRelationships.MostAccepted)
+- YiJingFramework.Painting.Deriving (Its main part is now in YiJingFramework.EntityRelations)
+- YiJingFramework.Painting.Presenting (Its main part is now in YiJingFramework.EntityRelations)
 
 Meanwhile, these packages has changed their dependency to YiJingFramework.PrimitiveTypes, this may cause lots of api changes：
 
@@ -104,7 +104,7 @@ Meanwhile, YiJingFramework.PrimitiveTypes.GuaWithFixedCount contains some classe
 
 The original YiJingFramework.FiveElements provided Wuxings (`FiveElements`). In new YiJingFramework.PrimitiveTypes, there are `Wuxing`s.
 
-However, the relationship between Wuxings, which was provided by YiJingFramework.FiveElements originally, is not provided in YiJingFramework.PrimitiveTypes, but in YiJingFramework.EntityRelationships.MostAccepted.
+However, the relationship between Wuxings, which was provided by YiJingFramework.FiveElements originally, is not provided in YiJingFramework.PrimitiveTypes, but in YiJingFramework.EntityRelations.
 
 ### Update YiJingFramework.StemsAndBranches
 
